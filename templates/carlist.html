@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Car List
+{% endblock %}
+
+{% block main %}
+<h1>Available Cars</h1>
+<div class="row">
+    {% for car in mashinalar %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <img src="{{ car.picture.url }}" class="card-img-top" alt="{{ car.brand }} {{ car.model }}">
+            <div class="card-body">
+                <h5 class="card-title">{{ car.brand }} {{ car.model }}</h5>
+                <p class="card-text">Year: {{ car.year }}</p>
+                <p class="card-text">Price per day: ${{ car.price_per_day }}</p>
+                <a href="#" class="btn btn-primary">Rent Now</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
